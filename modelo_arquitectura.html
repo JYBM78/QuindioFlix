@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo de Arquitectura - QuindioFlix</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --bg: #0f0f0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+        h1 { color: var(--primary); text-align: center; }
+        .mermaid { background: white; padding: 20px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h1>Modelo de Arquitectura y Visualización</h1>
+        <p style="text-align: center; color: #b3b3b3; margin-bottom: 30px;">Integración de componentes entre Frontend, Backend y Oracle DB.</p>
+        <div class="mermaid">
+    graph TD
+        subgraph Navegador ["💻 Cliente - Interfaz de Usuario"]
+            HTML["🌐 Frontend (HTML5/CSS3/JS)"]
+            DASH["📊 Dashboard Administrativo"]
+            VIS["📉 Visualización de Modelos"]
+        end
+    
+        subgraph Servidor ["🐍 Backend - Capa Intermedia"]
+            FAST["🚀 FastAPI (Python)"]
+            CONN["🔗 Conexion oracledb"]
+        end
+    
+        subgraph BaseDatos ["🗄️ Motor de DB - Oracle 21c"]
+            SCH["🏗️ Esquema QuindioFlix"]
+            TABL["📄 Tablas y Vistas"]
+            PROC["⚙️ PL/SQL (Procedures/Triggers)"]
+        end
+    
+        HTML <--> FAST
+        FAST <--> CONN
+        CONN <--> SCH
+        SCH --- TABL
+        SCH --- PROC
+        VIS --- MER["🎨 Mermaid.js Engine"]
+        
+        style Navegador fill:#1a1a1a,stroke:#e50914,stroke-width:2px,color:#fff
+        style Servidor fill:#1a1a1a,stroke:#ff0a16,stroke-width:2px,color:#fff
+        style BaseDatos fill:#1a1a1a,stroke:#b3b3b3,stroke-width:2px,color:#fff
+        style FAST fill:#05998b,stroke:#fff,color:#fff
+        style SCH fill:#444,stroke:#fff,color:#fff
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>

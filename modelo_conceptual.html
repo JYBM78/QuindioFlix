@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modelo Conceptual - QuindioFlix</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --bg: #0f0f0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+        }
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            max-width: 900px;
+            width: 100%;
+        }
+        h1 { color: var(--primary); text-align: center; }
+        .mermaid { background: white; padding: 20px; border-radius: 12px; }
+    </style>
+</head>
+<body>
+    <div class="section">
+        <h1>Modelo Conceptual de Datos</h1>
+        <p style="text-align: center; color: #b3b3b3; margin-bottom: 30px;">Representación de alto nivel de las entidades core y sus relaciones.</p>
+        <div class="mermaid">
+erDiagram
+    USUARIO ||--o{ PERFIL : "gestiona"
+    USUARIO ||--o{ PAGO : "realiza"
+    PLAN ||--o{ USUARIO : "ofrece"
+    PERFIL ||--o{ REPRODUCCION : "ve"
+    CONTENIDO ||--o{ REPRODUCCION : "se consume en"
+    CONTENIDO ||--o{ CATEGORIA : "clasificado en"
+    CONTENIDO }o--o{ GENERO : "pertenece a"
+    CONTENIDO ||--o{ TEMPORADA : "agrupa"
+    TEMPORADA ||--o{ EPISODIO : "contiene"
+    PERFIL ||--o{ FAVORITO : "marca"
+    PERFIL ||--o{ CALIFICACION : "valora"
+    PERFIL ||--o{ REPORTE : "remite"
+    EMPLEADO ||--o{ CONTENIDO : "supervisa"
+        </div>
+    </div>
+    <script>
+        mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+</body>
+</html>

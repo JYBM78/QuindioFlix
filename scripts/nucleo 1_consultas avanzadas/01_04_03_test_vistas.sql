@@ -1,0 +1,26 @@
+REM 03_04_03: PRUEBA DE USO DE VISTAS MATERIALIZADAS
+SET PAGESIZE 50;
+SET FEEDBACK ON;
+SET LINESIZE 120;
+
+PROMPT >> 1. Consultando la Vista de Contenido Popular (VM_CONTENIDO_POPULAR)
+COLUMN titulo FORMAT A40;
+COLUMN total_reproducciones FORMAT 9999 HEADING 'REPS';
+COLUMN promedio_calificacion FORMAT 9.99 HEADING 'STARS';
+
+SELECT * FROM VM_CONTENIDO_POPULAR 
+WHERE total_reproducciones > 0
+ORDER BY total_reproducciones DESC;
+
+PROMPT >> 2. Consultando la Vista de Finanzas (VM_FINANZAS_MENSUALES)
+COLUMN periodo FORMAT A10;
+COLUMN ciudad_residencia FORMAT A20;
+COLUMN plan FORMAT A15;
+COLUMN total_ingresos FORMAT $99,999,999;
+
+SELECT * FROM VM_FINANZAS_MENSUALES
+ORDER BY periodo DESC, total_ingresos DESC;
+
+PROMPT >> NOTA: Si insertas nuevos datos, ejecuta lo siguiente para actualizar las vistas:
+PROMPT >> EXEC DBMS_MVIEW.REFRESH('VM_CONTENIDO_POPULAR');
+PROMPT >> EXEC DBMS_MVIEW.REFRESH('VM_FINANZAS_MENSUALES');

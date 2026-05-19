@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualización de Modelos - QuindioFlix</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e50914;
+            --bg: #0f0f0f;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text: #ffffff;
+            --text-dim: #b3b3b3;
+            --accent: #ff0a16;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        header {
+            background: linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, transparent 100%);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin: 0;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        h2 {
+            border-left: 5px solid var(--primary);
+            padding-left: 15px;
+            margin-bottom: 30px;
+            font-weight: 600;
+        }
+
+        .mermaid {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 0 auto;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        th {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>QuindioFlix</h1>
+        <p>Visualización Gráfica de Modelos de Base de Datos</p>
+    </header>
+
+    <div class="container">
+
+        <!-- Modelo Entidad-Relación -->
+        <div class="section">
+            <h2>1. Modelo Entidad-Relación (MER)</h2>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Representación lógica de las entidades y sus
+                relaciones complejas.</p>
+            <div class="mermaid">
+                erDiagram
+                PLAN ||--o{ USUARIO : "tiene"
+                USUARIO ||--o{ PERFIL : "posee"
+                USUARIO ||--o{ PAGO : "realiza"
+                USUARIO ||--o{ REFERIDO : "refiere/es referido"
+                PERFIL ||--o{ REPRODUCCION : "realiza"
+                PERFIL ||--o{ FAVORITO : "agrega"
+                PERFIL ||--o{ CALIFICACION : "califica"
+                PERFIL ||--o{ REPORTE : "reporta"
+                CONTENIDO ||--o{ REPRODUCCION : "se reproduce"
+                CONTENIDO ||--o{ FAVORITO : "es favorito"
+                CONTENIDO ||--o{ CALIFICACION : "es calificado"
+                CONTENIDO ||--o{ REPORTE : "es reportado"
+                CONTENIDO ||--o{ TEMPORADA : "tiene"
+                CONTENIDO ||--o{ RELACION_CONTENIDO : "se relaciona con"
+                TEMPORADA ||--o{ EPISODIO : "contiene"
+                CONTENIDO }o--o{ GENERO : "pertenece a"
+                CATEGORIA ||--o{ CONTENIDO : "clasifica"
+                DEPARTAMENTO ||--o{ EMPLEADO : "tiene"
+                EMPLEADO ||--o{ EMPLEADO : "supervisa"
+                EMPLEADO ||--o{ CONTENIDO : "responsable de"
+                EMPLEADO ||--o{ REPORTE : "resuelve (moderador)"
+            </div>
+        </div>
+
+        <!-- Modelo Relacional -->
+        <div class="section">
+            <h2>2. Esquema Relacional (Modelo Lógico 3FN)</h2>
+            <p style="color: var(--text-dim); margin-bottom: 20px;">Tablas físicas con tipos de datos, llaves primarias
+                y foráneas.</p>
+
+            <div class="mermaid">
+                erDiagram
+                PLANES {
+                number id_plan PK
+                varchar nombre
+                number precio_mensual
+                number num_pantallas
+                varchar calidad_video
+                number max_perfiles
+                }
+                USUARIOS {
+                number id_usuario PK
+                varchar nombre
+                varchar email UK
+                varchar telefono
+                date fecha_nacimiento
+                varchar ciudad_residencia
+                number id_plan FK
+                varchar estado_cuenta
+                date fecha_ultimo_pago
+                }
+                PERFILES {
+                number id_perfil PK
+                number id_usuario FK
+                varchar nombre
+                varchar avatar
+                varchar tipo
+                }
+                CONTENIDO {
+                number id_contenido PK
+                varchar titulo
+                number anio_lanzamiento
+                varchar duracion
+                clob sinopsis
+                varchar clasificacion_edad
+                date fecha_agregado
+                char es_original
+                number popularidad
+                number id_categoria FK
+                number id_empleado_resp FK
+                }
+                CATEGORIAS {
+                number id_categoria PK
+                varchar nombre
+                }
+                GENEROS {
+                number id_genero PK
+                varchar nombre
+                }
+                CONTENIDO_GENERO {
+                number id_contenido PK, FK
+                number id_genero PK, FK
+                }
+                REPRODUCCIONES {
+                number id_reproduccion PK
+                number id_perfil FK
+                number id_contenido FK
+                number id_episodio FK
+                timestamp fecha_hora_inicio
+                timestamp fecha_hora_fin
+                varchar dispositivo
+                number porcentaje_avance
+                }
+                TEMPORADAS {
+                number id_temporada PK
+                number id_contenido FK
+                number numero_temporada
+                }
+                EPISODIOS {
+                number id_episodio PK
+                number id_temporada FK
+                varchar titulo
+                number duracion
+                number numero_episodio
+                }
+                PAGOS {
+                number id_pago PK
+                number id_usuario FK
+                timestamp fecha
+                number monto
+                varchar metodo_pago
+                varchar estado_pago
+                }
+                DEPARTAMENTOS {
+                number id_depto PK
+                varchar nombre
+                number id_jefe FK
+                }
+                EMPLEADOS {
+                number id_empleado PK
+                varchar nombre
+                number id_depto FK
+                number id_supervisor FK
+                varchar rol
+                }
+                RELACION_CONTENIDO {
+                number id_contenido_1 PK, FK
+                number id_contenido_2 PK, FK
+                varchar tipo_relacion
+                }
+                REFERIDOS {
+                number id_usuario_referidor PK, FK
+                number id_usuario_referido PK, FK
+                char beneficio_aplicado
+                }
+                FAVORITOS {
+                number id_perfil PK, FK
+                number id_contenido PK, FK
+                }
+                CALIFICACIONES {
+                number id_perfil PK, FK
+                number id_contenido PK, FK
+                number estrellas
+                varchar resenia
+                }
+                REPORTES {
+                number id_reporte PK
+                number id_perfil_reporta FK
+                number id_contenido FK
+                number id_moderador FK
+                timestamp fecha
+                varchar descripcion
+                varchar estado
+                }
+
+                PLANES ||--o{ USUARIOS : "id_plan"
+                USUARIOS ||--o{ PERFILES : "id_usuario"
+                USUARIOS ||--o{ PAGOS : "id_usuario"
+                USUARIOS ||--o{ REFERIDOS : "refiere"
+                USUARIOS ||--o{ REFERIDOS : "es referido"
+                PERFILES ||--o{ REPRODUCCIONES : "id_perfil"
+                PERFILES ||--o{ FAVORITOS : "id_perfil"
+                PERFILES ||--o{ CALIFICACIONES : "id_perfil"
+                PERFILES ||--o{ REPORTES : "id_perfil_reporta"
+                CONTENIDO ||--o{ REPRODUCCIONES : "id_contenido"
+                CONTENIDO ||--o{ FAVORITOS : "id_contenido"
+                CONTENIDO ||--o{ CALIFICACIONES : "id_contenido"
+                CONTENIDO ||--o{ REPORTES : "id_contenido"
+                CATEGORIAS ||--o{ CONTENIDO : "id_categoria"
+                TEMPORADAS ||--o{ EPISODIOS : "id_temporada"
+                CONTENIDO ||--o{ TEMPORADAS : "id_contenido"
+                EPISODIOS ||--o{ REPRODUCCIONES : "id_episodio"
+                CONTENIDO ||--o{ CONTENIDO_GENERO : "id_contenido"
+                GENEROS ||--o{ CONTENIDO_GENERO : "id_genero"
+                DEPARTAMENTOS ||--o{ EMPLEADOS : "id_depto"
+                EMPLEADOS ||--o{ EMPLEADOS : "id_supervisor"
+                EMPLEADOS ||--o{ DEPARTAMENTOS : "id_jefe"
+                EMPLEADOS ||--o{ CONTENIDO : "id_empleado_resp"
+                EMPLEADOS ||--o{ REPORTES : "id_moderador"
+                CONTENIDO ||--o{ RELACION_CONTENIDO : "id_contenido_1"
+                CONTENIDO ||--o{ RELACION_CONTENIDO : "id_contenido_2"
+                USUARIOS ||--o{ REFERIDOS : "refiere"
+                USUARIOS ||--o{ REFERIDOS : "es referido"
+            </div>
+
+            <div class="table-container" style="margin-top: 40px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tabla</th>
+                            <th>Propósito Principal</th>
+                            <th>Clave Primaria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>PLANES</td>
+                            <td>Definición de suscripciones y límites.</td>
+                            <td>id_plan</td>
+                        </tr>
+                        <tr>
+                            <td>USUARIOS</td>
+                            <td>Datos maestros de suscriptores.</td>
+                            <td>id_usuario</td>
+                        </tr>
+                        <tr>
+                            <td>PERFILES</td>
+                            <td>Segmentación de consumo por cuenta.</td>
+                            <td>id_perfil</td>
+                        </tr>
+                        <tr>
+                            <td>CONTENIDO</td>
+                            <td>Catálogo multimedia (Películas, Series, etc.).</td>
+                            <td>id_contenido</td>
+                        </tr>
+                        <tr>
+                            <td>REPRODUCCIONES</td>
+                            <td>Registro transaccional de consumo.</td>
+                            <td>id_reproduccion</td>
+                        </tr>
+                        <tr>
+                            <td>PAGOS</td>
+                            <td>Histórico financiero de suscripciones.</td>
+                            <td>id_pago</td>
+                        </tr>
+                        <tr>
+                            <td>DEPARTAMENTOS</td>
+                            <td>Estructura organizacional de la empresa.</td>
+                            <td>id_depto</td>
+                        </tr>
+                        <tr>
+                            <td>EMPLEADOS</td>
+                            <td>Personal administrativo y de moderación.</td>
+                            <td>id_empleado</td>
+                        </tr>
+                        <tr>
+                            <td>RELACION_CONTENIDO</td>
+                            <td>Mapeo de secuelas, spin-offs y similares.</td>
+                            <td>id_contenido_1, id_contenido_2</td>
+                        </tr>
+                        <tr>
+                            <td>REFERIDOS</td>
+                            <td>Sistema de invitaciones y beneficios mutuos.</td>
+                            <td>id_usuario_referidor, id_usuario_referido</td>
+                        </tr>
+                        <tr>
+                            <td>FAVORITOS</td>
+                            <td>Listas personales de contenido guardado.</td>
+                            <td>id_perfil, id_contenido</td>
+                        </tr>
+                        <tr>
+                            <td>CALIFICACIONES</td>
+                            <td>Feedback de usuarios (1-5 estrellas + reseña).</td>
+                            <td>id_perfil, id_contenido</td>
+                        </tr>
+                        <tr>
+                            <td>REPORTES</td>
+                            <td>Gestión y moderación de contenido inapropiado.</td>
+                            <td>id_reporte</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy; 2026 QuindioFlix - Proyecto Bases de Datos II - Universidad del Quindío
+    </div>
+
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'default',
+            securityLevel: 'loose'
+        });
+    </script>
+
+</body>
+
+</html>

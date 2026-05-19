@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuindioFlix — ¿Quién está viendo?</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <div class="profiles-wrapper">
+        <header class="profiles-header">
+            <h1>¿Quién está viendo?</h1>
+            <p class="subtitle">Selecciona tu perfil de QuindioFlix</p>
+        </header>
+
+        <div id="profiles-grid" class="profiles-grid">
+            <!-- Los perfiles se cargarán aquí dinámicamente -->
+             <div class="profile-loader">Cargando perfiles...</div>
+        </div>
+
+        <div class="profiles-actions">
+            <button class="btn-primary" id="btn-show-add-modal">➕ Agregar Perfil</button>
+            <button class="btn-logout" id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <!-- Modal: Crear Nuevo Perfil -->
+    <div id="modal-perfil" class="modal-overlay hidden">
+        <div class="modal-content glass-container">
+            <div class="modal-header">
+                <h2>Crear un Nuevo Perfil</h2>
+                <p>Personaliza tu experiencia en QuindioFlix</p>
+            </div>
+            <form id="form-crear-perfil" class="form-stack">
+                <div class="input-group">
+                    <label for="perf-nombre">Nombre del Perfil</label>
+                    <input type="text" id="perf-nombre" placeholder="Ej: Mi Perfil" required>
+                </div>
+                <div class="input-group">
+                    <label for="perf-tipo">Tipo de Perfil</label>
+                    <select id="perf-tipo">
+                        <option value="ADULTO">Adulto (Todo el contenido)</option>
+                        <option value="INFANTIL">Infantil (Filtro parental TP/+7/+13)</option>
+                    </select>
+                </div>
+                <div id="perf-alert" class="alert hidden"></div>
+                <div class="modal-buttons">
+                    <button type="button" class="btn-outline" id="btn-close-modal">Cancelar</button>
+                    <button type="submit" class="btn-primary" id="btn-save-perfil">Crear Perfil</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="profiles.js?v=1.2"></script>
+</body>
+</html>

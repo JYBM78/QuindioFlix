@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuindioFlix — Iniciar Sesión</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Efecto Premium Cinematic Background -->
+    <div class="background-cinematic"></div>
+    
+    <!-- Filtro de orbes opcional para profundidad -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Contenedor Login Centrado -->
+    <main class="login-wrapper">
+        <div class="login-card glass-container">
+            <div class="login-header">
+                <h1>Quindio<span class="highlight">Flix</span></h1>
+                <p class="login-subtitle">Autenticación de Base de Datos Oracle</p>
+                <div class="login-divider"></div>
+            </div>
+
+            <form id="form-login" class="form-stack">
+                <div class="input-group">
+                    <label for="login-user">👤 Usuario Oracle</label>
+                    <input type="text" id="login-user" placeholder="Ej: USER_ADMIN" required autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label for="login-pass">🔒 Contraseña</label>
+                    <input type="password" id="login-pass" placeholder="Contraseña de la BD" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary" id="btn-login" style="width: 100%; margin-bottom: 20px;">
+                    Iniciar Sesión
+                </button>
+                
+                <div class="auth-options" style="text-align: center; margin-bottom: 20px;">
+                    <p class="auth-switch" style="display: block !important; visibility: visible !important;">
+                        ¿No tienes cuenta? <a href="register.html" style="color: var(--primary); font-weight: 800; text-decoration: underline;">Regístrate ahora</a>
+                    </p>
+                </div>
+
+                <div id="alert-login" class="alert hidden"></div>
+            </form>
+
+            <!-- Atajos de Rol para Demo Rápida -->
+            <div class="quick-roles">
+                <p class="quick-roles-title">⚡ Acceso rápido por rol (Demo)</p>
+                <div class="role-buttons">
+                    <button class="btn-role btn-role-admin" data-user="USER_ADMIN" data-pass="QuindioAdmin123">
+                        <span class="role-icon">🛡️</span>
+                        <span class="role-name">Admin</span>
+                    </button>
+                    <button class="btn-role btn-role-analista" data-user="USER_ANALISTA" data-pass="QuindioAnalis123">
+                        <span class="role-icon">📊</span>
+                        <span class="role-name">Analista</span>
+                    </button>
+                    <button class="btn-role btn-role-soporte" data-user="USER_SOPORTE" data-pass="QuindioSopor123">
+                        <span class="role-icon">🎧</span>
+                        <span class="role-name">Soporte</span>
+                    </button>
+                    <button class="btn-role btn-role-contenido" data-user="USER_CONTENIDO" data-pass="QuindioCont123">
+                        <span class="role-icon">🎬</span>
+                        <span class="role-name">Contenido</span>
+                    </button>
+                </div>
+            </div>
+
+            <p class="login-footer">Núcleo 5 — Seguridad y Administración de Acceso a la BD</p>
+        </div>
+    </main>
+
+    <script src="login.js?v=2.0"></script>
+</body>
+</html>

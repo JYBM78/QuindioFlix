@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuindioFlix — Dashboard</title>
+    <link rel="stylesheet" href="style.css?v=2.0">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Chart.js para visualización de datos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Parches de Estilo para Análisis -->
+    <style>
+        /* Layout vertical: controles arriba, gráfico abajo */
+        .analysis-grid {
+            display: flex !important;
+            flex-direction: column !important; /* Apilado vertical */
+            gap: 10px !important;
+        }
+        .analysis-controls {
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 10px 15px !important;
+            display: block !important;
+        }
+        .analysis-controls .form-stack {
+            display: flex !important;
+            gap: 10px !important;
+            align-items: center !important;
+            flex-wrap: wrap !important;
+        }
+        .analysis-controls h3 {
+            margin-bottom: 8px !important;
+            font-size: 1rem !important;
+        }
+        .analysis-viz {
+            width: 100% !important;
+            max-width: 800px !important;
+            margin: 0 auto !important;
+            height: 350px !important;
+            background: #ffffff !important;
+            border-radius: 12px !important;
+            padding: 15px !important;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4) !important;
+            overflow: hidden !important;
+        }
+        #chart-analisis {
+            width: 100% !important;
+            height: 100% !important;
+            display: block !important;
+        }
+        #chart-empty {
+            color: #666;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <!-- Efecto Premium Glassmorphism (Orbes de fondo) -->
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Barra Superior de Sesión -->
+    <nav class="session-navbar glass-nav">
+        <div class="nav-brand">
+            Quindio<span class="highlight">Flix</span>
+        </div>
+        <div class="nav-session-info">
+            <span class="nav-user" id="nav-user">Cargando...</span>
+            <span class="nav-role-badge" id="nav-role-badge">—</span>
+            <button class="btn-logout" id="btn-logout">Cerrar Sesión</button>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <main class="glass-container dashboard-container">
+        <header>
+            <h1>Quindio<span class="highlight">Flix</span></h1>
+            <p>Panel de Administración e Integración de Base de Datos</p>
+            <div id="db-status" class="status-badge checking">Comprobando conexión a Oracle...</div>
+        </header>
+
+        <!-- NAVEGACIÓN POR PESTAÑAS (TABS) -->
+        <nav class="dashboard-tabs">
+            <button class="btn-tab active" data-main-tab="tab-inicio">🏢 Inicio</button>
+            <button class="btn-tab" data-main-tab="tab-usuarios" id="tab-btn-usuarios">👥 Usuarios</button>
+            <button class="btn-tab" data-main-tab="tab-operaciones" id="tab-btn-operaciones">⚙️ Operaciones</button>
+            <button class="btn-tab" data-main-tab="tab-catalogo" id="tab-btn-catalogo">🎬 Catálogo</button>
+            <button class="btn-tab" data-main-tab="tab-analisis" id="tab-btn-analisis">📊 Análisis</button>
+        </nav>
+
+        <div class="tabs-content-wrapper">
+            
+            <!-- TAB PANE: INICIO -->
+            <div id="tab-inicio" class="main-tab-pane active">
+                <div class="welcome-box glass-card">
+                    <h2>¡Bienvenido al Panel de Control!</h2>
+                    <p class="subtitle">Selecciona una de las pestañas superiores para gestionar el sistema.</p>
+                    <div class="quick-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">Oracle XE</span>
+                            <span class="stat-label">Motor Activo</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">v2.1</span>
+                            <span class="stat-label">Versión App</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB PANE: USUARIOS -->
+            <div id="tab-usuarios" class="main-tab-pane">
+                <div class="grid-layout">
+
+            <!--=========================================-->
+            <!-- MÓDULO: REGISTRO DE USUARIOS (ADMIN)    -->
+            <!--=========================================-->
+            <section class="glass-card" data-modulo="registro" id="modulo-registro">
+                <div class="modulo-header">
+                    <span class="modulo-icon">📝</span>
+                    <div>
+                        <h2>Registrar Nuevo Usuario</h2>
+                        <p class="subtitle">Transacción Completa Atómica (Usuario + Perfil + Factura)</p>
+                    </div>
+                </div>
+                <form id="form-registro" class="form-stack">
+                    <input type="text" id="reg-nombre" placeholder="Nombre completo" required>
+                    <input type="email" id="reg-email" placeholder="Correo electrónico" required>
+                    <select id="reg-plan" required>
+                        <option value="" disabled selected>Seleccione el Plan a Facturar...</option>
+                        <option value="1">Plan Básico (1 Pantalla)</option>
+                        <option value="2">Plan Estándar (2 Pantallas)</option>
+                        <option value="3">Plan Premium (4 Pantallas)</option>
+                    </select>
+                    <input type="number" id="reg-monto" placeholder="S/. Monto del pago inicial" required>
+                    <button type="submit" class="btn-primary" id="btn-registrar">Ejecutar Transacción SQL</button>
+                    <div id="alert-registro" class="alert hidden"></div>
+                </form>
+            </section>
+
+            <!--=========================================-->
+            <!-- MÓDULO: RENOVACIÓN MASIVA (ADMIN)       -->
+            <!--=========================================-->
+            <section class="glass-card" data-modulo="renovacion" id="modulo-renovacion">
+                <div class="modulo-header">
+                    <span class="modulo-icon">🔄</span>
+                    <div>
+                        <h2>Renovación Mensual Automatizada</h2>
+                        <p class="subtitle">Procesamiento por lote (Cursores Iterativos y SavePoints)</p>
+                    </div>
+                </div>
+                <div class="action-box">
+                    <p>Esta acción iterará sobre todos los clientes <b>ACTIVOS</b> y les disparará automáticamente sus facturas de renovación.</p>
+                    <button id="btn-renovar" class="btn-warning">Disparar Worker de Renovación en BD</button>
+                    <div id="alert-renovacion" class="alert hidden"></div>
+                </div>
+            </section>
+
+            <!--=========================================-->
+            <!-- MÓDULO: CAMBIAR PLAN (SOPORTE, ADMIN)   -->
+            <!--=========================================-->
+            <section class="glass-card" data-modulo="cambiar-plan" id="modulo-cambiar-plan">
+                <div class="modulo-header">
+                    <span class="modulo-icon">🎧</span>
+                    <div>
+                        <h2>Soporte: Cambio de Plan</h2>
+                        <p class="subtitle">Ejecuta SP_CAMBIAR_PLAN para modificar la suscripción de un cliente</p>
+                    </div>
+                </div>
+                <div class="form-stack">
+                    <div class="search-box">
+                        <input type="text" id="soporte-email" placeholder="Buscar usuario por email...">
+                        <button id="btn-buscar-usuario" class="btn-outline btn-sm">🔍 Buscar</button>
+                    </div>
+                    <div id="soporte-resultado" class="soporte-resultado hidden">
+                        <!-- Resultado dinámico de búsqueda -->
+                    </div>
+                    <div id="soporte-cambio" class="hidden">
+                        <div class="info-row">
+                            <span class="info-label">Usuario seleccionado:</span>
+                            <span id="soporte-sel-nombre" class="info-value">—</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">Plan actual:</span>
+                            <span id="soporte-sel-plan" class="info-value">—</span>
+                        </div>
+                        <select id="soporte-nuevo-plan">
+                            <option value="" disabled selected>Seleccionar nuevo plan...</option>
+                        </select>
+                        <input type="hidden" id="soporte-sel-id">
+                        <button id="btn-cambiar-plan" class="btn-primary">Ejecutar SP_CAMBIAR_PLAN</button>
+                    </div>
+                    <div id="alert-soporte" class="alert hidden"></div>
+                </div>
+            </section>
+                </div>
+            </div>
+
+            </div>
+
+            <!-- TAB PANE: CATÁLOGO -->
+            <div id="tab-catalogo" class="main-tab-pane">
+                <div class="grid-layout">
+                    <!-- MÓDULO: CATÁLOGO (CONTENIDO, ADMIN) -->
+                    <section class="glass-card span-full" data-modulo="catalogo" id="modulo-catalogo">
+                        <div class="modulo-header">
+                            <span class="modulo-icon">🎬</span>
+                            <div>
+                                <h2>Catálogo de Contenido</h2>
+                                <p class="subtitle">Consulta el inventario y estadísticas de consumo global</p>
+                            </div>
+                        </div>
+
+                        <div class="catalogo-tabs">
+                            <button class="btn-tab active" data-tab="tab-lista">Lista de Contenido</button>
+                            <button class="btn-tab" data-tab="tab-stats">Top Reproducciones</button>
+                        </div>
+
+                        <div id="tab-lista" class="tab-content active">
+                            <div class="action-bar">
+                                <button id="btn-cargar-catalogo" class="btn-primary">Cargar Catálogo desde BD</button>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Título</th>
+                                            <th>Año</th>
+                                            <th>Duración</th>
+                                            <th>Clasif.</th>
+                                            <th>Original</th>
+                                            <th>Pop.</th>
+                                            <th>Categoría</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-catalogo-body">
+                                        <tr><td colspan="8" class="text-center">Presiona el botón para consultar</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div id="tab-stats" class="tab-content">
+                            <div class="action-bar">
+                                <button id="btn-cargar-stats" class="btn-outline">Consultar Estadísticas Reales</button>
+                            </div>
+                            <div class="table-scroll">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Película / Serie</th>
+                                            <th>Total Reproducciones</th>
+                                            <th>Rating Promedio</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tabla-stats-body">
+                                        <tr><td colspan="3" class="text-center">Sin datos cargados</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+
+            <!-- TAB PANE: ANÁLISIS -->
+            <div id="tab-analisis" class="main-tab-pane">
+                <div class="analysis-layout">
+                    <!-- SUB-NAVEGACIÓN DE ANÁLISIS -->
+                    <div class="sub-tabs-container">
+                        <button class="btn-sub-tab active" data-sub-tab="sub-analisis-top10">📍 Top 10 Ciudad</button>
+                        <button class="btn-sub-tab" data-sub-tab="sub-analisis-consumo">🎬 Consumo</button>
+                        <button class="btn-sub-tab" data-sub-tab="sub-analisis-finanzas">💰 Finanzas</button>
+                        <button class="btn-sub-tab" data-sub-tab="sub-analisis-calif">⭐ Calificaciones</button>
+                        <button class="btn-sub-tab" data-sub-tab="sub-analisis-rendimiento">👥 Rendimiento</button>
+                        <button class="btn-sub-tab" data-sub-tab="sub-analisis-vencidos">📉 Usuarios Vencidos</button>
+                    </div>
+
+                    <div class="analysis-grid">
+                        <!-- MÓDULO DE PARAMETROS (IZQUIERDA) -->
+                        <aside class="glass-card analysis-controls">
+                            <div id="sub-analisis-top10" class="sub-tab-pane active">
+                                <h3>Parámetros: Top 10 Ciudad</h3>
+                                <div class="form-stack">
+                                    <select id="an-ciudad">
+                                        <option value="" disabled selected>Selecciona una Ciudad...</option>
+                                        <option value="Armenia">Armenia</option>
+                                        <option value="Pereira">Pereira</option>
+                                        <option value="Bogotá">Bogotá</option>
+                                        <option value="Medellín">Medellín</option>
+                                        <option value="Cali">Cali</option>
+                                        <option value="Barranquilla">Barranquilla</option>
+                                        <option value="Cartagena">Cartagena</option>
+                                        <option value="Manizales">Manizales</option>
+                                        <option value="Santa Marta">Santa Marta</option>
+                                        <option value="Bucaramanga">Bucaramanga</option>
+                                    </select>
+                                    <button id="btn-run-top10" class="btn-primary">Generar Top 10</button>
+                                </div>
+                            </div>
+
+                            <div id="sub-analisis-consumo" class="sub-tab-pane">
+                                <h3>Parámetros: Consumo</h3>
+                                <div class="form-stack">
+                                    <div class="filter-group">
+                                        <label>Agrupar por:</label>
+                                        <select id="an-consumo-tipo" onchange="document.getElementById('consumo-fecha-container').style.display = this.value === 'periodo' ? 'block' : 'none'">
+                                            <option value="categoria" selected>Por Categoría</option>
+                                            <option value="genero">Por Género</option>
+                                            <option value="dispositivo">Por Dispositivo</option>
+                                            <option value="plan">Por Plan de Suscripción</option>
+                                            <option value="ciudad">Por Ciudad</option>
+                                            <option value="periodo">Por Periodos de Tiempo</option>
+                                        </select>
+                                    </div>
+                                    <div id="consumo-fecha-container" class="filter-group" style="display: none;">
+                                        <label>Rango de Fechas:</label>
+                                        <div class="flex-row">
+                                            <input type="date" id="fecha-inicio" value="2024-01-01" class="input-sm">
+                                            <input type="date" id="fecha-fin" value="2026-12-31" class="input-sm">
+                                        </div>
+                                    </div>
+                                    <button id="btn-run-consumo" class="btn-primary">Generar Reporte</button>
+                                </div>
+                            </div>
+
+                            <div id="sub-analisis-finanzas" class="sub-tab-pane">
+                                <h3>Parámetros: Finanzas</h3>
+                                <div class="form-stack">
+                                    <div class="filter-group">
+                                        <label>Reporte:</label>
+                                        <select id="an-finanzas-tipo" onchange="document.getElementById('finanzas-fecha-container').style.display = this.value === 'periodo' ? 'block' : 'none'">
+                                            <option value="plan">Ingresos por Plan</option>
+                                            <option value="ciudad">Ingresos por Ciudad</option>
+                                            <option value="periodo">Ingresos por Periodo (Mensual)</option>
+                                        </select>
+                                    </div>
+                                    <div id="finanzas-fecha-container" class="filter-group" style="display: none;">
+                                        <label>Filtro de Tiempo:</label>
+                                        <div class="flex-row">
+                                            <input type="date" id="an-fin-inicio" value="2024-01-01" class="input-sm">
+                                            <input type="date" id="an-fin-fin" value="2026-12-31" class="input-sm">
+                                        </div>
+                                    </div>
+                                    <button id="btn-run-finanzas" class="btn-primary">Generar Reporte</button>
+                                </div>
+                            </div>
+
+                            <div id="sub-analisis-calif" class="sub-tab-pane">
+                                <h3>Parámetros: Calificaciones</h3>
+                                <div class="form-stack">
+                                    <select id="an-genero">
+                                        <option value="" disabled selected>Cargando géneros...</option>
+                                    </select>
+                                    <button id="btn-run-calif" class="btn-primary">Ver Promedios</button>
+                                </div>
+                            </div>
+
+                            <div id="sub-analisis-rendimiento" class="sub-tab-pane">
+                                <h3>Parámetros: Rendimiento</h3>
+                                <div class="form-stack">
+                                    <select id="an-rendimiento-tipo">
+                                        <option value="publicaciones">Contenido por Empleado</option>
+                                        <option value="moderacion">Reportes por Moderador</option>
+                                    </select>
+                                    <button id="btn-run-rendimiento" class="btn-primary">Ver Rendimiento</button>
+                                </div>
+                            </div>
+                            <div id="sub-analisis-vencidos" class="sub-tab-pane">
+                                <h3>Parámetros: Usuarios Vencidos</h3>
+                                <div class="form-stack">
+                                    <p class="subtitle">Lista de usuarios con más de 30 días sin pago.</p>
+                                    <button id="btn-run-vencidos" class="btn-primary">Generar Reporte Integral</button>
+                                </div>
+                            </div>
+                        </aside>
+
+                        <!-- CONTENEDOR DE GRÁFICO (DERECHA) -->
+                        <section class="glass-card analysis-viz">
+                            <canvas id="chart-analisis"></canvas>
+                            <!-- Contenedor para tabla de reportes -->
+                            <div id="analysis-table-container" class="table-scroll hidden" style="margin-top: 10px;">
+                                <table class="data-table">
+                                    <thead id="analysis-table-head"></thead>
+                                    <tbody id="analysis-table-body"></tbody>
+                                </table>
+                            </div>
+                            <div id="chart-empty" class="empty-state">
+                                <span class="empty-icon">📊</span>
+                                <p>Configura los parámetros y presiona "Generar Gráfico"</p>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+            </div>
+
+            <!--=========================================-->
+            <!-- MENSAJE PARA ROLES SIN MÓDULOS          -->
+            <!--=========================================-->
+            <section class="glass-card span-full" id="modulo-sin-acceso" style="display:none;">
+                <div class="empty-state">
+                    <span class="empty-icon">🔒</span>
+                    <h2>Acceso Limitado</h2>
+                    <p class="subtitle">Tu rol actual no tiene módulos asignados. Contacta al administrador.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js?v=3.0"></script>
+</body>
+</html>
